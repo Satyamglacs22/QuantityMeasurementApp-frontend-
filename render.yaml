@@ -2,7 +2,6 @@ services:
   - type: web
     name: quantity-measurement-ui
     env: static
-    plan: free
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist/quantity-measurement-ui/browser
     envVars:

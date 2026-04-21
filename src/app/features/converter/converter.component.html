@@ -1,0 +1,88 @@
+<div class="page-enter" style="padding: 28px; max-width: 700px">
+
+  <div style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">Unit Converter</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">
+      Convert any quantity from one unit to another. Supports Length, Weight, Volume, and Temperature.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">⇄ Convert</span>
+      <button class="btn btn-secondary btn-sm" (click)="reset()">Reset</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Measurement Type -->
+      <div class="form-group">
+        <label>Measurement Type</label>
+        <div class="type-pills">
+          <button
+            type="button"
+            class="pill"
+            *ngFor="let t of measurementTypes"
+            [class.active]="f['measurementType'].value === t"
+            (click)="f['measurementType'].setValue(t); onTypeChange()"
+          >{{ t }}</button>
+        </div>
+      </div>
+
+      <!-- Value + From Unit -->
+      <div class="grid-2" style="gap: 14px">
+        <div class="form-group">
+          <label>Value</label>
+          <input class="form-control" type="number" formControlName="value" placeholder="e.g. 100" min="0" step="any" />
+          <div class="form-error" *ngIf="f['value'].touched && f['value'].errors?.['required']">Value is required.</div>
+          <div class="form-error" *ngIf="f['value'].touched && f['value'].errors?.['min']">Must be ≥ 0.</div>
+        </div>
+
+        <div class="form-group">
+          <label>From Unit</label>
+          <select class="form-control" formControlName="fromUnit">
+            <option value="" disabled>Select unit</option>
+            <option *ngFor="let u of availableUnits" [value]="u">{{ u }}</option>
+          </select>
+          <div class="form-error" *ngIf="f['fromUnit'].touched && f['fromUnit'].errors?.['required']">Select a unit.</div>
+        </div>
+      </div>
+
+      <!-- Target Unit -->
+      <div class="form-group">
+        <label>Convert To</label>
+        <select class="form-control" formControlName="targetUnit">
+          <option value="" disabled>Select target unit</option>
+          <option *ngFor="let u of availableUnits" [value]="u">{{ u }}</option>
+        </select>
+        <div class="form-error" *ngIf="f['targetUnit'].touched && f['targetUnit'].errors?.['required']">Select a target unit.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading()" style="min-width: 140px">
+        <span *ngIf="loading()" class="spinner"></span>
+        {{ loading() ? 'Converting…' : 'Convert' }}
+      </button>
+    </form>
+
+    <!-- Error -->
+    <div class="alert alert-error" style="margin-top:16px" *ngIf="errorMsg()">⚠ {{ errorMsg() }}</div>
+
+    <!-- Result -->
+    <div *ngIf="result() && !result()!.isError" class="result-panel" style="margin-top: 20px">
+      <p class="result-label">Result</p>
+      <div class="result-display">
+        <span class="result-from">{{ result()!.thisValue }} {{ result()!.thisUnit }}</span>
+        <span class="result-arrow">→</span>
+        <span class="result-to">{{ result()!.resultValue }} {{ result()!.resultUnit }}</span>
+      </div>
+      <div class="result-meta">
+        {{ result()!.resultString }}
+      </div>
+    </div>
+
+    <div *ngIf="result()?.isError" class="alert alert-error" style="margin-top:16px">
+      ⚠ {{ result()!.errorMessage }}
+    </div>
+  </div>
+
+</div>

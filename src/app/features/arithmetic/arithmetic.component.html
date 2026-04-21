@@ -1,0 +1,130 @@
+<div class="page-enter" style="padding: 28px; max-width: 760px">
+
+  <div style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">Arithmetic Operations</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">
+      Add, subtract, divide, or compare any two quantities.
+    </p>
+  </div>
+
+  <div class="card">
+    <!-- Tabs -->
+    <div class="op-tabs">
+      <button
+        class="op-tab"
+        *ngFor="let t of tabs"
+        [class.active]="activeTab() === t.id"
+        (click)="setTab(t.id)"
+      >
+        <span class="op-tab-icon">{{ t.icon }}</span> {{ t.label }}
+      </button>
+      <button class="btn btn-secondary btn-sm" style="margin-left:auto" (click)="reset()">Reset</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Measurement Type -->
+      <div class="form-group">
+        <label>Measurement Type</label>
+        <div class="type-pills">
+          <button type="button" class="pill"
+            *ngFor="let t of measurementTypes"
+            [class.active]="f['measurementType'].value === t"
+            (click)="f['measurementType'].setValue(t); onTypeChange()">
+            {{ t }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Two Quantities -->
+      <div class="quantities-wrap">
+        <!-- Quantity A -->
+        <div class="quantity-block">
+          <p class="qty-label">Quantity A</p>
+          <div class="grid-2" style="gap:12px">
+            <div class="form-group">
+              <label>Value</label>
+              <input class="form-control" type="number" formControlName="valueA" placeholder="e.g. 10" min="0" step="any" />
+              <div class="form-error" *ngIf="f['valueA'].touched && f['valueA'].errors?.['required']">Required.</div>
+              <div class="form-error" *ngIf="f['valueA'].touched && f['valueA'].errors?.['min']">Must be ≥ 0.</div>
+            </div>
+            <div class="form-group">
+              <label>Unit</label>
+              <select class="form-control" formControlName="unitA">
+                <option value="" disabled>Select unit</option>
+                <option *ngFor="let u of availableUnits" [value]="u">{{ u }}</option>
+              </select>
+              <div class="form-error" *ngIf="f['unitA'].touched && f['unitA'].errors?.['required']">Required.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="op-separator">{{ activeTabIcon() }}</div>
+
+        <!-- Quantity B -->
+        <div class="quantity-block">
+          <p class="qty-label">Quantity B</p>
+          <div class="grid-2" style="gap:12px">
+            <div class="form-group">
+              <label>Value</label>
+              <input class="form-control" type="number" formControlName="valueB" placeholder="e.g. 5" min="0" step="any" />
+              <div class="form-error" *ngIf="f['valueB'].touched && f['valueB'].errors?.['required']">Required.</div>
+              <div class="form-error" *ngIf="f['valueB'].touched && f['valueB'].errors?.['min']">Must be ≥ 0.</div>
+            </div>
+            <div class="form-group">
+              <label>Unit</label>
+              <select class="form-control" formControlName="unitB">
+                <option value="" disabled>Select unit</option>
+                <option *ngFor="let u of availableUnits" [value]="u">{{ u }}</option>
+              </select>
+              <div class="form-error" *ngIf="f['unitB'].touched && f['unitB'].errors?.['required']">Required.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Unit (Add / Subtract only) -->
+      <div class="form-group" *ngIf="needsTarget">
+        <label>Result Unit</label>
+        <select class="form-control" formControlName="targetUnit" style="max-width: 260px">
+          <option value="" disabled>Select target unit</option>
+          <option *ngFor="let u of availableUnits" [value]="u">{{ u }}</option>
+        </select>
+        <div class="form-error" *ngIf="f['targetUnit'].touched && f['targetUnit'].errors?.['required']">Required.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading()" style="min-width: 160px">
+        <span *ngIf="loading()" class="spinner"></span>
+        {{ loading() ? 'Calculating…' : 'Calculate' }}
+      </button>
+
+    </form>
+
+    <!-- Error -->
+    <div class="alert alert-error" style="margin-top:16px" *ngIf="errorMsg()">⚠ {{ errorMsg() }}</div>
+
+    <!-- Result -->
+    <div *ngIf="result() && !result()!.isError" class="result-panel" style="margin-top:20px">
+      <p class="result-label">Result</p>
+
+      <div class="result-expr">
+        <span class="expr-operand">{{ result()!.thisValue }} {{ result()!.thisUnit }}</span>
+        <span class="expr-op">{{ activeTabIcon() }}</span>
+        <span class="expr-operand" *ngIf="result()!.thatValue !== undefined">{{ result()!.thatValue }} {{ result()!.thatUnit }}</span>
+        <span class="expr-eq">=</span>
+        <span class="expr-result">
+          {{ activeTab() === 'compare' ? result()!.resultString : (result()!.resultValue + ' ' + (result()!.resultUnit || '')) }}
+        </span>
+      </div>
+
+      <div *ngIf="result()!.resultString" class="result-meta" style="margin-top:10px">
+        {{ result()!.resultString }}
+      </div>
+    </div>
+
+    <div *ngIf="result()?.isError" class="alert alert-error" style="margin-top:16px">
+      ⚠ {{ result()!.errorMessage }}
+    </div>
+  </div>
+
+</div>

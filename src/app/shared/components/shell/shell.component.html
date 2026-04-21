@@ -1,0 +1,80 @@
+<div class="app-shell">
+
+  <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">QuantiFlow</div>
+      <div class="logo-sub">Measurement Platform</div>
+    </div>
+
+    <p class="sidebar-section-label">Navigation</p>
+
+    <nav>
+      <a
+        *ngFor="let item of navItems"
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <ng-container *ngIf="isAdmin">
+      <p class="sidebar-section-label">Admin</p>
+      <nav>
+        <a
+          *ngFor="let item of adminItems"
+          class="nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      </nav>
+    </ng-container>
+
+    <!-- Footer: show user info + logout when logged in, login button when not -->
+    <div class="sidebar-footer">
+
+      <!-- ── Logged IN ── -->
+      <ng-container *ngIf="auth.isLoggedIn()">
+        <div class="user-badge">
+          <div class="user-avatar">{{ initials }}</div>
+          <div>
+            <div class="user-name">{{ user?.username }}</div>
+            <div class="user-role">
+              <span class="badge" [ngClass]="isAdmin ? 'badge-warn' : 'badge-accent'">
+                {{ user?.role }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-sm btn-full" style="margin-top:10px"
+          (click)="logout()" [disabled]="loggingOut()">
+          <span *ngIf="loggingOut()" class="spinner" style="width:12px;height:12px;border-width:2px"></span>
+          {{ loggingOut() ? 'Logging out…' : '⏻  Logout' }}
+        </button>
+      </ng-container>
+
+      <!-- ── NOT logged in ── -->
+      <ng-container *ngIf="!auth.isLoggedIn()">
+        <a class="btn btn-primary btn-sm btn-full" routerLink="/auth/login">
+          ⇢ Sign In
+        </a>
+        <a class="btn btn-secondary btn-sm btn-full" style="margin-top:8px" routerLink="/auth/register">
+          ✦ Register
+        </a>
+      </ng-container>
+
+    </div>
+  </aside>
+
+  <!-- ═══════════════════ MAIN ═══════════════════ -->
+  <div class="main-content">
+    <router-outlet />
+  </div>
+
+</div>

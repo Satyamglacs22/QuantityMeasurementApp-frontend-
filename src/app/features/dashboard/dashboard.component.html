@@ -1,0 +1,49 @@
+<div class="page-enter" style="padding: 28px">
+
+  <!-- Header -->
+  <div style="margin-bottom: 28px">
+    <h1 class="page-heading">
+      Welcome back, <span class="accent">{{ auth.currentUser()?.firstName || auth.currentUser()?.username }}</span> 👋
+    </h1>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 4px">
+      Here's a live overview of your measurement activity.
+    </p>
+  </div>
+
+  <!-- Operation Count Stats -->
+  <div style="margin-bottom: 28px">
+    <p class="section-label">Operation Counts</p>
+
+    <div *ngIf="loading()" style="display:flex;align-items:center;gap:10px;color:var(--muted);margin-top:12px">
+      <span class="spinner"></span> Loading stats…
+    </div>
+
+    <div class="stats-grid" *ngIf="!loading()">
+      <!-- Total -->
+      <div class="stat-card c-total">
+        <div class="stat-label">Total Operations</div>
+        <div class="stat-value accent-text">{{ total() }}</div>
+        <div class="stat-sub">All time</div>
+      </div>
+      <!-- Per Operation -->
+      <div class="stat-card" [ngClass]="'c' + (i + 1)" *ngFor="let s of stats(); let i = index">
+        <div class="stat-label">{{ s.label }}</div>
+        <div class="stat-value" [ngClass]="'col-' + s.color">{{ s.count }}</div>
+        <div class="stat-sub">Successful operations</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div>
+    <p class="section-label">Quick Actions</p>
+    <div class="actions-grid">
+      <a class="action-card" *ngFor="let a of quickActions" [routerLink]="a.route">
+        <div class="action-icon">{{ a.icon }}</div>
+        <div class="action-label">{{ a.label }}</div>
+        <div class="action-desc">{{ a.desc }}</div>
+      </a>
+    </div>
+  </div>
+
+</div>

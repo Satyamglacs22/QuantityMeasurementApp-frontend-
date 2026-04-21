@@ -1,0 +1,95 @@
+<div class="page-enter" style="padding: 28px">
+
+  <div style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">User Management</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">
+      View all users, update roles, and deactivate accounts.
+    </p>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert alert-success" *ngIf="successMsg()">✓ {{ successMsg() }}</div>
+  <div class="alert alert-error"   *ngIf="errorMsg()">⚠ {{ errorMsg() }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" style="display:flex;align-items:center;gap:10px;color:var(--muted)">
+    <span class="spinner"></span> Loading users…
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading()" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th>Last Login</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users()">
+          <td class="mono muted">#{{ u.id }}</td>
+          <td>{{ u.firstName }} {{ u.lastName }}</td>
+          <td class="mono">{{ '@' + u.username }}</td>
+          <td class="muted" style="font-size:0.8rem">{{ u.email }}</td>
+          <td>
+            <span class="badge" [ngClass]="u.role === 'Admin' ? 'badge-warn' : 'badge-accent'">
+              {{ u.role }}
+            </span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="u.isActive ? 'badge-success' : 'badge-danger'">
+              {{ u.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="muted" style="font-size:0.78rem">{{ u.createdAt | date:'mediumDate' }}</td>
+          <td class="muted" style="font-size:0.78rem">
+            {{ u.lastLoginAt ? (u.lastLoginAt | date:'mediumDate') : '—' }}
+          </td>
+          <td>
+            <div class="action-row">
+              <!-- Toggle Role -->
+              <button
+                class="btn btn-sm"
+                [ngClass]="u.role === 'Admin' ? 'btn-secondary' : 'btn-secondary'"
+                [disabled]="actionId() === u.id"
+                (click)="setRole(u, u.role === 'Admin' ? 'User' : 'Admin')"
+                title="Toggle role"
+              >
+                <span *ngIf="actionId() === u.id" class="spinner" style="width:10px;height:10px;border-width:2px"></span>
+                {{ u.role === 'Admin' ? '→ User' : '→ Admin' }}
+              </button>
+
+              <!-- Deactivate -->
+              <button
+                *ngIf="u.isActive"
+                class="btn btn-sm btn-danger"
+                [disabled]="actionId() === u.id"
+                (click)="deactivate(u)"
+                title="Deactivate user"
+              >
+                Deactivate
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading() && users().length === 0" class="empty-state">
+    <div class="empty-icon">◈</div>
+    <p>No users found.</p>
+  </div>
+
+  <div *ngIf="!loading() && users().length > 0" style="margin-top:12px;font-size:0.78rem;color:var(--muted)">
+    {{ users().length }} user{{ users().length !== 1 ? 's' : '' }} total
+  </div>
+
+</div>

@@ -1,0 +1,83 @@
+<div class="page-enter" style="padding: 28px">
+
+  <div style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">Platform Statistics</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">
+      Live overview of users and operation counts across the platform.
+    </p>
+  </div>
+
+  <div *ngIf="loading()" style="display:flex;align-items:center;gap:10px;color:var(--muted)">
+    <span class="spinner"></span> Loading statistics…
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMsg()">⚠ {{ errorMsg() }}</div>
+
+  <ng-container *ngIf="!loading() && !errorMsg()">
+
+    <!-- User Stats -->
+    <p class="section-label">User Statistics</p>
+    <div class="stats-grid" style="margin-bottom: 32px">
+      <div class="stat-card c1">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value col-c1">{{ userStats()?.totalUsers }}</div>
+      </div>
+      <div class="stat-card c3">
+        <div class="stat-label">Active Users</div>
+        <div class="stat-value col-c3">{{ userStats()?.activeUsers }}</div>
+      </div>
+      <div class="stat-card c4">
+        <div class="stat-label">Inactive Users</div>
+        <div class="stat-value col-c4">{{ userStats()?.inactiveUsers }}</div>
+      </div>
+      <div class="stat-card c2">
+        <div class="stat-label">Admin Users</div>
+        <div class="stat-value col-c2">{{ userStats()?.adminUsers }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Regular Users</div>
+        <div class="stat-value" style="color: var(--text)">{{ userStats()?.regularUsers }}</div>
+      </div>
+    </div>
+
+    <!-- Operation Stats -->
+    <p class="section-label">Operation Statistics</p>
+    <div class="grid-2" style="gap: 24px; align-items: start">
+
+      <!-- Bar Chart -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Operations Breakdown</span>
+          <span class="badge badge-accent">Total: {{ totalOps() }}</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-row" *ngFor="let op of opCounts(); let i = index">
+            <span class="bar-label">{{ op.label }}</span>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [ngClass]="'bar-c' + ((i % 5) + 1)"
+                [style.width]="barWidth(op.count)"
+              ></div>
+            </div>
+            <span class="bar-count">{{ op.count }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operation Stat Cards -->
+      <div class="op-cards">
+        <div class="op-stat-card" *ngFor="let op of opCounts(); let i = index"
+             [ngClass]="'border-c' + ((i % 5) + 1)">
+          <div class="op-stat-label">{{ op.label }}</div>
+          <div class="op-stat-value" [ngClass]="'col-c' + ((i % 5) + 1)">{{ op.count }}</div>
+          <div class="op-stat-pct">
+            {{ totalOps() > 0 ? ((op.count / totalOps()) * 100 | number:'1.0-1') : 0 }}% of total
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </ng-container>
+</div>

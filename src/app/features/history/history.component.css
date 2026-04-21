@@ -1,0 +1,74 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.mode-tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.mode-tab {
+  padding: 7px 14px;
+  background: var(--card);
+  border: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+  border-right: 1px solid var(--border);
+}
+
+.mode-tab:last-child { border-right: none; }
+.mode-tab:hover { color: var(--text); background: var(--surface); }
+.mode-tab.active { background: rgba(0, 212, 255, 0.1); color: var(--accent); }
+
+.filter-select {
+  width: auto;
+  min-width: 150px;
+}
+
+/* Table extras */
+.mono   { font-family: var(--font-mono); font-size: 0.82rem; }
+.muted  { color: var(--muted); }
+.success-text { color: var(--success); }
+.danger-text  { color: var(--danger); }
+
+.op-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(124, 92, 252, 0.12);
+  color: var(--accent2);
+}
+
+.result-cell { max-width: 160px; }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.4;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,97 @@
+<div class="page-enter" style="padding: 28px">
+
+  <div style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">Operation History</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">
+      Browse all past operations filtered by operation type, measurement type, or errors.
+    </p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="mode-tabs">
+      <button class="mode-tab" [class.active]="filterMode() === 'operation'" (click)="setMode('operation')">By Operation</button>
+      <button class="mode-tab" [class.active]="filterMode() === 'type'"      (click)="setMode('type')">By Measurement</button>
+      <button class="mode-tab" [class.active]="filterMode() === 'errors'"    (click)="setMode('errors')">Errors Only</button>
+    </div>
+
+    <select class="form-control filter-select"
+      *ngIf="filterMode() === 'operation'"
+      [(ngModel)]="selectedOp"  (ngModelChange)="onFilterChange()">
+      <option *ngFor="let op of operationTypes" [value]="op">{{ op }}</option>
+    </select>
+
+    <select class="form-control filter-select"
+      *ngIf="filterMode() === 'type'"
+      [(ngModel)]="selectedType" (ngModelChange)="onFilterChange()">
+      <option *ngFor="let t of measurementTypes" [value]="t">{{ t }}</option>
+    </select>
+
+    <button class="btn btn-secondary btn-sm" (click)="fetch()">↻ Refresh</button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" style="display:flex;align-items:center;gap:10px;color:var(--muted);margin-top:12px">
+    <span class="spinner"></span> Loading history…
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMsg()" class="alert alert-error">⚠ {{ errorMsg() }}</div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading() && !errorMsg() && records().length === 0" class="empty-state">
+    <div class="empty-icon">◷</div>
+    <p>No records found for this filter.</p>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading() && records().length > 0" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Operation</th>
+          <th>Input A</th>
+          <th>Input B</th>
+          <th>Type</th>
+          <th>Result</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of records(); let i = index">
+          <td class="mono muted">{{ i + 1 }}</td>
+          <td>
+            <span class="op-pill">{{ r.operation }}</span>
+          </td>
+          <td class="mono">{{ r.thisValue }} {{ r.thisUnit }}</td>
+          <td class="mono">
+            <span *ngIf="r.thatUnit">{{ r.thatValue }} {{ r.thatUnit }}</span>
+            <span *ngIf="!r.thatUnit" class="muted">—</span>
+          </td>
+          <td>
+            <span class="badge badge-accent">{{ r.thisMeasurementType }}</span>
+          </td>
+          <td class="mono result-cell">
+            <span *ngIf="!r.isError" [ngClass]="'success-text'">
+              {{ r.resultValue }}
+              <span *ngIf="r.resultUnit"> {{ r.resultUnit }}</span>
+            </span>
+            <span *ngIf="r.isError" class="danger-text">Error</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="r.isError ? 'badge-danger' : 'badge-success'">
+              {{ r.isError ? '✗ Error' : '✓ OK' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Count footer -->
+  <div *ngIf="records().length > 0" style="margin-top:12px;font-size:0.78rem;color:var(--muted)">
+    Showing {{ records().length }} record{{ records().length !== 1 ? 's' : '' }}
+  </div>
+
+</div>

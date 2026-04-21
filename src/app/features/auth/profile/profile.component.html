@@ -1,0 +1,65 @@
+<div class="page-enter" style="padding: 28px">
+
+  <div class="section-heading" style="margin-bottom: 24px">
+    <h2 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text)">My Profile</h2>
+    <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px">Your account details and role information</p>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" style="display:flex;align-items:center;gap:10px;color:var(--muted)">
+    <span class="spinner"></span> Loading profile…
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error()" class="alert alert-error">⚠ {{ error() }}</div>
+
+  <!-- Profile Card -->
+  <div *ngIf="!loading() && profile()" class="profile-wrap">
+
+    <div class="card profile-card">
+      <div class="avatar-section">
+        <div class="avatar-large">{{ initials }}</div>
+        <div>
+          <div class="profile-name">{{ profile()!.firstName }} {{ profile()!.lastName }}</div>
+          <div class="profile-username">{{ '@' + profile()!.username }}</div>
+          <span class="badge" [ngClass]="profile()!.role === 'Admin' ? 'badge-warn' : 'badge-accent'" style="margin-top:6px;display:inline-flex">
+            {{ profile()!.role }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card details-card">
+      <div class="card-header">
+        <span class="card-title">Account Details</span>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">User ID</span>
+          <span class="detail-value mono">#{{ profile()!.id }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Username</span>
+          <span class="detail-value">{{ profile()!.username }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <span class="detail-value">{{ profile()!.email }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">First Name</span>
+          <span class="detail-value">{{ profile()!.firstName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Last Name</span>
+          <span class="detail-value">{{ profile()!.lastName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Role</span>
+          <span class="detail-value">{{ profile()!.role }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

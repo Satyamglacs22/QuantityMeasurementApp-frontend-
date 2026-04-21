@@ -1,0 +1,143 @@
+.op-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.op-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  margin-bottom: -1px;
+}
+
+.op-tab:hover { color: var(--text); }
+
+.op-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.op-tab-icon {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.type-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: rgba(0, 212, 255, 0.1); border-color: var(--accent); color: var(--accent); }
+
+.quantities-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.quantity-block {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.qty-label {
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.op-separator {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--border);
+  align-self: center;
+  padding-bottom: 14px;
+  flex-shrink: 0;
+}
+
+/* Result */
+.result-panel {
+  background: var(--surface);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.result-label {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.result-expr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.expr-operand {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.expr-op {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.expr-eq {
+  font-size: 1.4rem;
+  color: var(--border);
+}
+
+.expr-result {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.result-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
